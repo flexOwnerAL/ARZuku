@@ -4,6 +4,15 @@ set -euo pipefail
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 app=io.github.flexowneral.arzuku
 state=/data/local/tmp/arzuku
+apk="$here/ARZuku.apk"
+jar="$here/arz-core.jar"
+case ${MSYSTEM:-} in
+  MSYS*|MINGW*|UCRT*|CLANG*)
+    apk=$(cygpath -aw "$apk"); jar=$(cygpath -aw "$jar")
+    # Windows adb needs the phone's absolute paths left untouched.
+    export MSYS2_ARG_CONV_EXCL='*'
+    ;;
+esac
 command -v adb >/dev/null || { echo 'Нужен adb (Android Platform Tools) в PATH.' >&2; exit 1; }
 [[ $(adb -d get-state) == device ]] || { echo 'Подключи ровно один телефон по USB и подтверди отладку.' >&2; exit 1; }
 [[ $(adb -d shell id -u | tr -d '\r') == 2000 ]] || { echo 'Нужен обычный режим ADB shell (UID 2000), не root.' >&2; exit 1; }
@@ -25,8 +34,6 @@ case ${1:-} in
   '') ;;
   *) echo 'Использование: bash start-usb.sh [--stop]' >&2; exit 2;;
 esac
-apk="$here/ARZuku.apk"
-jar="$here/arz-core.jar"
 [[ -f $apk && -f $jar ]] || { echo 'Положи ARZuku.apk и arz-core.jar рядом со start-usb.sh (они есть в комплекте релиза).' >&2; exit 1; }
 adb -d install -r "$apk"
 stop_old
