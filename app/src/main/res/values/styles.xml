@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.ARZuku" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/arz_primary</item>
+        <item name="colorSecondary">@color/arz_secondary</item>
+        <item name="colorTertiary">@color/arz_tertiary</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <color name="arz_primary">#5359AB</color>
+    <color name="arz_secondary">#5C5D79</color>
+    <color name="arz_tertiary">#795273</color>
+</resources>
