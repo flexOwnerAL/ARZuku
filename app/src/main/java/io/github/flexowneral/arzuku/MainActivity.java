@@ -39,7 +39,7 @@ public final class MainActivity extends AppCompatActivity {
     @Override public void onCreate(Bundle saved) {
         DynamicColors.applyToActivityIfAvailable(this);
         super.onCreate(saved);
-        primary=color(com.google.android.material.R.attr.colorPrimary);
+        primary=color(androidx.appcompat.R.attr.colorPrimary);
         onPrimary=color(com.google.android.material.R.attr.colorOnPrimary);
         onSurface=color(com.google.android.material.R.attr.colorOnSurface);
         muted=color(com.google.android.material.R.attr.colorOnSurfaceVariant);
