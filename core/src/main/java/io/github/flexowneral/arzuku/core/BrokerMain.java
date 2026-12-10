@@ -23,8 +23,8 @@ public final class BrokerMain {
             Files.write(dir.resolve("ready"), Collections.singletonList("ready"), StandardCharsets.US_ASCII, StandardOpenOption.CREATE_NEW);
             broker.serve();
         } finally {
-            Files.deleteIfExists(dir.resolve("ready"));
             Files.deleteIfExists(dir.resolve("admin.key"));
+            Files.deleteIfExists(dir.resolve("ready"));
         }
     }
 
