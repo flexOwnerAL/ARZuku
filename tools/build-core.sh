@@ -5,6 +5,7 @@ output=${1:?pass absolute output jar path}
 sdk=${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}
 : "${sdk:?set ANDROID_SDK_ROOT to the SDK with build-tools;35.0.0}"
 : "${JAVA_HOME:?set JAVA_HOME to JDK 17}"
+export PATH="$JAVA_HOME/bin:$PATH"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 mkdir -p "$work/classes" "$(dirname -- "$output")"

@@ -22,7 +22,10 @@ public final class BrokerMain {
         try (Broker broker=new Broker(PORT, admin, "/system/bin/sh")) {
             Files.write(dir.resolve("ready"), Collections.singletonList("ready"), StandardCharsets.US_ASCII, StandardOpenOption.CREATE_NEW);
             broker.serve();
-        } finally { Files.deleteIfExists(dir.resolve("ready")); }
+        } finally {
+            Files.deleteIfExists(dir.resolve("ready"));
+            Files.deleteIfExists(dir.resolve("admin.key"));
+        }
     }
 
     static final class Broker implements Closeable {
@@ -64,7 +67,7 @@ public final class BrokerMain {
         private synchronized void drop(Socket s) { live.remove(s); }
         private synchronized void rotate(byte[] newKey) {
             cli=newKey;
-            live.forEach((s,p)->{ if (p!=null) p.destroyForcibly(); Wire.close(s); });
+            live.forEach((s,p)->{ Wire.close(s); if (p!=null) p.destroyForcibly(); });
             live.clear();
         }
         private synchronized boolean paired() { return cli!=null; }
