@@ -3,6 +3,9 @@
 set -euo pipefail
 umask 077
 : "${PREFIX:?Запусти этот файл внутри Termux}"
+if [[ -e "$PREFIX/bin/arz" || -L "$PREFIX/bin/arz" ]]; then
+    grep -Fxq '# Installed by ARZuku' "$PREFIX/bin/arz" || { printf 'Файл arz уже существует и не принадлежит ARZuku. Ничего не перезаписано.\n' >&2; exit 2; }
+fi
 : "${HOME:?Не задан HOME}"
 base="${XDG_CONFIG_HOME:-$HOME/.config}/arzuku"
 mkdir -p -- "$base"
@@ -12,6 +15,7 @@ trap 'rm -rf -- "$work"' EXIT
 
 cat >"$work/arz" <<'ARZ_WRAPPER'
 #!/data/data/com.termux/files/usr/bin/bash
+# Installed by ARZuku
 set -euo pipefail
 umask 077
 base="${ARZUKU_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/arzuku}"

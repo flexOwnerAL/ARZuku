@@ -4,9 +4,11 @@
 
 ARZuku запускает сервис через **USB-отладку**. После активации он общается с приложением и Termux только внутри телефона (`127.0.0.1`). Кабель можно отключить. Беспроводная отладка, мобильный интернет, root и подписки не нужны. Сначала загрузи комплект на компьютер; дальнейшие действия можно делать офлайн.
 
+[Скачать ZIP-комплект v0.1.0](https://github.com/flexOwnerAL/ARZuku/releases/tag/v0.1.0)
+
 ## Быстрый старт
 
-**Нужно:** Android 8.0+ (личный профиль), [Termux](https://termux.dev/), USB-кабель с передачей данных, компьютер с Bash и [Android Platform-Tools (`adb`)](https://developer.android.com/tools/releases/platform-tools). На Windows используй Git Bash и добавь `adb.exe` в `PATH`.
+**Нужно:** Android 8.0+ (основной профиль телефона), [Termux](https://termux.dev/), USB-кабель с передачей данных, компьютер с Bash и [Android Platform-Tools (`adb`)](https://developer.android.com/tools/releases/platform-tools). На Windows используй Git Bash и добавь `adb.exe` в `PATH`.
 
 1. Распакуй комплект релиза `ARZuku-usb-v0.1.0.zip` на компьютере. Не разъединяй `ARZuku.apk`, `arz-core.jar` и `start-usb.sh`.
 2. Включи **Отладку по USB** в настройках разработчика. Подключи телефон, разблокируй экран, прими запрос Android на доверие компьютеру и выполни на компьютере:
